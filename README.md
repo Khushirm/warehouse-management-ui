@@ -8,9 +8,9 @@ and unloading through transfer point A1, shuttle status, an auditor dashboard wi
 | --- | --- |
 | UI repository (this one) | https://github.com/Khushirm/warehouse-management-ui |
 | API repository | https://github.com/Khushirm/warehouse-management-api ([setup README](https://github.com/Khushirm/warehouse-management-api#readme)) |
-| Hosted UI | _HOSTED_UI_URL_ |
-| Hosted API | _HOSTED_API_URL_ |
-| Login page | _HOSTED_UI_URL_/login |
+| Hosted UI | https://wms-ui-mhkp.onrender.com |
+| Hosted API | https://wms-api-fvqc.onrender.com (health: https://wms-api-fvqc.onrender.com/health/) |
+| Login page | https://wms-ui-mhkp.onrender.com/login |
 | Design decisions | [DESIGN.md](DESIGN.md) |
 | AI usage | [AI_USAGE.md](AI_USAGE.md) |
 
@@ -143,9 +143,11 @@ and the console logs. API unit tests: `python manage.py test` → 36 passed.
 
 ## Known limitations
 
-- Free hosting: the API instance sleeps after ~15 minutes idle, so the first request
-  after that can take 30-60 s (the UI shows a loading state, then recovers). The free
-  PostgreSQL instance is kept for the review window; see the API README.
+- Hosting is on Render's free plan (deployed 2026-12-01 from the `render.yaml`
+  blueprints in both repositories). The API instance sleeps after ~15 minutes idle, so the
+  first request after that can take 30-60 s (the UI shows a loading state, then recovers).
+  Render's free PostgreSQL expires 30 days after creation (around 2026-12-31), which
+  covers the 14-day review window. The UI is a static site and does not sleep.
 - Updates use 3 s polling rather than push.
 - The session token is kept in `localStorage` (cross-site hosting; see DESIGN.md §8).
 - Shuttle status and battery are stored values with no live hardware. Changing them is
