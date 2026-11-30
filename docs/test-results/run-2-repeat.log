@@ -1,0 +1,41 @@
+
+> warehouse-management-ui@1.0.0 test
+> playwright test
+
+
+Running 27 tests using 1 worker
+
+  ✓   1 [setup] › e2e\global.setup.ts:4:1 › API is reachable and healthy (42ms)
+  ✓   2 [setup] › e2e\global.setup.ts:10:1 › remove pallets left by interrupted earlier runs (395ms)
+  ✓   3 [setup] › e2e\global.setup.ts:23:3 › sign in as admin and save session (1.1s)
+  ✓   4 [setup] › e2e\global.setup.ts:23:3 › sign in as auditor and save session (1.0s)
+  ✓   5 [setup] › e2e\global.setup.ts:23:3 › sign in as technician and save session (1.0s)
+  ✓   6 [chromium] › e2e\access-control.spec.ts:5:3 › API enforces roles independently of the UI › anonymous requests are rejected with 401 (48ms)
+  ✓   7 [chromium] › e2e\access-control.spec.ts:12:3 › API enforces roles independently of the UI › auditor is read-only (402ms)
+  ✓   8 [chromium] › e2e\access-control.spec.ts:27:3 › API enforces roles independently of the UI › technician cannot open the dashboard or manage users (386ms)
+  ✓   9 [chromium] › e2e\access-control.spec.ts:41:3 › API enforces roles independently of the UI › admin can reach every area (400ms)
+  ✓  10 [chromium] › e2e\access-control.spec.ts:53:3 › auditor UI › can inspect pallet details but has no stock actions (712ms)
+  ✓  11 [chromium] › e2e\access-control.spec.ts:74:3 › technician UI › is shown an access message for admin/auditor pages (578ms)
+  ✓  12 [chromium] › e2e\auth.spec.ts:11:1 › rejects invalid credentials without revealing which part was wrong (885ms)
+  ✓  13 [chromium] › e2e\auth.spec.ts:26:1 › redirects a signed-out visitor to the login page and back after signing in (935ms)
+  ✓  14 [chromium] › e2e\auth.spec.ts:63:3 › admin signs in, sees only permitted navigation, and signs out (1.2s)
+  ✓  15 [chromium] › e2e\auth.spec.ts:63:3 › auditor signs in, sees only permitted navigation, and signs out (1.2s)
+  ✓  16 [chromium] › e2e\auth.spec.ts:63:3 › technician signs in, sees only permitted navigation, and signs out (1.2s)
+  ✓  17 [chromium] › e2e\dashboard.spec.ts:6:1 › dashboard counts, 7-day history and stock table agree with the API and the map (1.1s)
+  ✓  18 [chromium] › e2e\live-sync.spec.ts:6:1 › changes made in another session appear on the map within five seconds (7.5s)
+  ✓  19 [chromium] › e2e\responsive.spec.ts:12:1 › map and navigation are usable on a phone-sized screen (1.3s)
+  ✓  20 [chromium] › e2e\shuttle.spec.ts:6:1 › shuttle page shows the identifier, status and battery stored in the database (806ms)
+  ✓  21 [chromium] › e2e\stock.spec.ts:15:1 › technician loads a pallet through the dialog and the map shows it (2.1s)
+  ✓  22 [chromium] › e2e\stock.spec.ts:65:1 › technician unloads a pallet and the location becomes free (1.0s)
+  ✓  23 [chromium] › e2e\stock.spec.ts:94:1 › load dialog validates input and reports a pallet number already in stock (2.1s)
+  ✓  24 [chromium] › e2e\stock.spec.ts:139:1 › API rejects loading into an occupied location or the transfer point (64ms)
+  ✓  25 [chromium] › e2e\stock.spec.ts:164:1 › unload is refused when another session replaced the pallet in the meantime (998ms)
+  ✓  26 [chromium] › e2e\users.spec.ts:18:1 › admin creates a technician, resets the password and removes access (6.1s)
+  ✓  27 [chromium] › e2e\users.spec.ts:101:1 › admin accounts cannot be changed and weak passwords are rejected (1.5s)
+
+  27 passed (38.5s)
+
+To open last HTML report run:
+
+  npx playwright show-report reports\html
+
